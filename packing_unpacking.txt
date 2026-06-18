@@ -1,0 +1,72 @@
+Implement a Python function that packs three integers into a tuple and then unpacks this tuple back into separate integer variables,
+verifying that the original values are correctly restored.
+Write a Python program that demonstrates the type conversion from string to integer using the int() function,
+from integer to float using the float() function, and from string to float using a combination of these functions.
+Develop a Python function that takes a list of mixed data types (integers, floats, and strings),
+iterates over the list, and applies type conversion to ensure all elements are converted to strings, 
+returning the resulting list of uniform data type.
+
+
+def pack_unpack(a, b, c):
+    # Packing integers into a tuple
+    numbers = (a, b, c)
+
+    # Unpacking the tuple
+    x, y, z = numbers
+
+    # Verify values are restored
+    if (a, b, c) == (x, y, z):
+        print("Original values restored successfully!")
+    else:
+        print("Values do not match.")
+
+    return x, y, z
+
+
+# Example Usage
+result = pack_unpack(10, 20, 30)
+print("Unpacked Values:", result)
+
+
+
+def type_conversion_demo():
+    # String to Integer
+    str_num = "100"
+    int_num = int(str_num)
+
+    # Integer to Float
+    float_num = float(int_num)
+
+    # String to Float
+    str_float = "25.75"
+    converted_float = float(str_float)
+
+    print("String to Integer:", int_num, type(int_num))
+    print("Integer to Float:", float_num, type(float_num))
+    print("String to Float:", converted_float, type(converted_float))
+
+
+# Example Usage
+type_conversion_demo()
+
+
+
+def convert_to_strings(data_list):
+    result = []
+
+    for item in data_list:
+        result.append(str(item))
+
+    return result
+
+
+# Example Usage
+mixed_list = [10, 20.5, "Python", 45, 3.14]
+converted_list = convert_to_strings(mixed_list)
+
+print("Original List:", mixed_list)
+print("Converted List:", converted_list)
+
+# Check data types
+for item in converted_list:
+    print(item, "->", type(item))
